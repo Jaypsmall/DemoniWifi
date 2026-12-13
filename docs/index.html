@@ -1,689 +1,362 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>DemoniWifi | Demonic Edition</title>
+  <title>DemoniWifi | Edición Demoníaca</title>
 
-  <meta
-    name="description"
-    content="DemoniWifi - Wi-Fi network scanning and authorized network auditing tool for Android."
-  >
-
-  <meta name="theme-color" content="#070707">
+  <meta name="description" content="DemoniWifi v1.0.6 - Escaneo de redes Wi-Fi y auditoría autorizada en dispositivos Android.">
+  <meta name="theme-color" content="#05070A">
 
   <link rel="stylesheet" href="style.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 
 <body>
 
-  <!-- =========================
-       FIXED NAVBAR
-  ========================== -->
+<div class="background-grid"></div>
+<div class="glow glow-red"></div>
+<div class="glow glow-yellow"></div>
 
-  <nav class="navbar">
+<!-- =========================================================
+     NAVBAR
+========================================================= -->
+<header class="navbar">
+  <div class="nav-container">
 
-    <div class="nav-container">
+    <a href="https://jaypsmall.github.io/DemoniWifi/" class="brand">
+      <span class="brand-logo-icon">📡</span>
+      <span class="brand-name">
+        <span class="de">De</span><span class="moni">moni</span><span class="wifi">Wifi</span>
+      </span>
+    </a>
 
-      <!-- BRAND -->
+    <nav class="nav-links">
+      <a href="#interface">Interfaz</a>
+      <a href="#features">Características</a>
+      <a href="#requirements">Requisitos</a>
 
-      <a href="#" class="nav-brand">
-
-        <span class="nav-brand-icon">📡</span>
-
-        <span class="nav-brand-text">
-          <span class="de">De</span><span class="moni">moni</span><span class="wifi">Wifi</span>
-        </span>
-
-      </a>
-
-
-      <!-- NAVIGATION -->
-
-      <div class="nav-links">
-
-        <a href="#interface" class="nav-link">
-          INTERFACE
-        </a>
-
-        <a href="#features" class="nav-link">
-          FEATURES
-        </a>
-
-        <a href="#requirements" class="nav-link">
-          REQUIREMENTS
-        </a>
-
-
-        <!-- DEMONI APPS -->
-
-        <div class="apps-menu">
-
-          <button
-            class="nav-link apps-button"
-            id="appsButton"
-            type="button"
-            aria-expanded="false"
-            aria-haspopup="true">
-
-            DEMONI APPS
-            <span class="dropdown-arrow">▼</span>
-
-          </button>
-
-
-          <div
-            class="apps-dropdown"
-            id="appsDropdown">
-
-            <!-- DEMONITALK -->
-
-            <a
-              href="https://jaypsmall.github.io/DemoniTalk/"
-              class="app-item">
-
-              <span class="app-icon">😈</span>
-
-              <span class="app-info">
-
-                <strong>DemoniTalk</strong>
-
-                <small>
-                  Voice automation
-                </small>
-
-              </span>
-
-            </a>
-
-           <!-- DEMONITALK PRO -->
-            
-            <a
-                href="https://jaypsmall.github.io/DemoniTalk-Pro/"
-                class="app-item">
-        
-                <span class="app-icon">👑</span>
-        
-                <span class="app-info">
-                    <strong>DemoniTalk Pro</strong>
-                    <small>Professional edition</small>
-                </span>
-        
-            </a>
-
-            <!-- DEMONIDRAW -->
-
-            <a
-              href="https://jaypsmall.github.io/DemoniDraw/"
-              class="app-item">
-
-              <span class="app-icon">🎨</span>
-
-              <span class="app-info">
-
-                <strong>DemoniDraw</strong>
-
-                <small>
-                  Gesture automation
-                </small>
-
-              </span>
-
-            </a>
-
-
-            <!-- DEMONIWIFI -->
-
-            <a
-              href="https://jaypsmall.github.io/DemoniWifi/"
-              class="app-item current-app">
-
-              <span class="app-icon">📡</span>
-
-              <span class="app-info">
-
-                <strong>DemoniWifi</strong>
-
-                <small>
-                  Current app
-                </small>
-
-              </span>
-
-            </a>
-
-          </div>
-
-        </div>
-
-
-        <!-- THEME BUTTON -->
-
-        <button
-          id="themeButton"
-          class="theme-button"
-          aria-label="Change theme"
-          aria-pressed="false">
-
-          ☀️
-
+      <!-- DEMONI APPS DROPDOWN -->
+      <div class="apps-menu">
+        <button class="apps-button" id="appsButton" type="button" aria-expanded="false" aria-haspopup="true">
+          DEMONI APPS <span class="dropdown-arrow">▼</span>
         </button>
 
-      </div>
+        <div class="apps-dropdown" id="appsDropdown">
+          <a href="https://jaypsmall.github.io/DemoniTalk/" class="app-item">
+            <span class="app-icon">😈</span>
+            <span class="app-info">
+              <strong>DemoniTalk</strong>
+              <small>Edición estándar</small>
+            </span>
+          </a>
 
+          <a href="https://jaypsmall.github.io/DemoniTalk-Pro/" class="app-item">
+            <span class="app-icon">👑</span>
+            <span class="app-info">
+              <strong>DemoniTalk Pro</strong>
+              <small>Edición profesional</small>
+            </span>
+          </a>
+
+          <a href="https://jaypsmall.github.io/DemoniDraw/" class="app-item">
+            <span class="app-icon">🎨</span>
+            <span class="app-info">
+              <strong>DemoniDraw</strong>
+              <small>Automatización por gestos</small>
+            </span>
+          </a>
+
+          <a href="https://jaypsmall.github.io/DemoniWifi/" class="app-item current-app">
+            <span class="app-icon">📡</span>
+            <span class="app-info">
+              <strong>DemoniWifi</strong>
+              <small>Aplicación actual</small>
+            </span>
+          </a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="nav-actions">
+      <button id="themeButton" class="theme-button" type="button" aria-label="Cambiar tema" aria-pressed="false">
+        ☀️
+      </button>
+      <a href="https://github.com/Jaypsmall/DemoniWifi" target="_blank" rel="noopener noreferrer" class="nav-github">
+        GitHub ↗
+      </a>
     </div>
 
-  </nav>
+  </div>
+</header>
 
+<!-- =========================================================
+     HERO
+========================================================= -->
+<main>
+  <section class="hero">
 
-  <!-- =========================
-       HERO
-  ========================== -->
+    <div class="hero-content">
 
-  <header>
-
-    <div class="hero container">
-
-      <div class="logo-icon">📡</div>
-
-      <h1 class="logo-title">
-
-        <span class="de">De</span><span class="moni">moni</span><span class="wifi">Wifi</span>
-
-      </h1>
-
-      <div class="edition">
-        DEMONIC EDITION · v1.0.6
+      <div class="status">
+        <span class="status-dot"></span>
+        EDICIÓN DEMONÍACA · v1.0.6
       </div>
 
-      <p>
-        Wi-Fi network scanning and authorized network
-        auditing tool for Android devices.
+      <p class="hero-subtitle">
+        Escaneo de redes Wi-Fi y herramienta de auditoría de red autorizada para dispositivos Android.
       </p>
 
-      <div class="buttons">
+      <p class="hero-description">
+        Detecta redes cercanas, inspecciona señal y seguridad en tiempo real y organiza pruebas secuenciales en entornos controlados.
+      </p>
 
-        <a
-          class="button primary"
-          href="https://github.com/Jaypsmall/DemoniWifi/releases/download/android/DemoniWifi_v1.0.6.apk">
-
-          ↓ DOWNLOAD APK
-
+      <div class="hero-buttons">
+        <a href="https://github.com/Jaypsmall/DemoniWifi/releases/download/android/DemoniWifi_v1.0.6.apk" class="button button-primary" target="_blank" rel="noopener noreferrer">
+          ↓ DESCARGAR APK
         </a>
 
-
-        <a
-          class="button secondary"
-          href="https://github.com/Jaypsmall/DemoniWifi"
-          target="_blank"
-          rel="noopener">
-
-          VIEW SOURCE
-
+        <a href="https://github.com/Jaypsmall/DemoniWifi" target="_blank" rel="noopener noreferrer" class="button button-secondary">
+          ★ STAR EN GITHUB
         </a>
+      </div>
 
+      <div class="hero-tags">
+        <span>ANDROID</span>
+        <span>WI-FI SCAN</span>
+        <span>AUDITORÍA</span>
+        <span>ESTADO EN VIVO</span>
       </div>
 
     </div>
 
-  </header>
-
-
-  <!-- =========================
-       SCREENSHOTS
-  ========================== -->
-
-  <section id="interface">
-
-    <div class="container">
-
-      <h2 class="section-title">
-
-        📱 <span>Interface</span>
-
-      </h2>
-
-
-      <div class="screenshots">
-
-        <div class="screenshot-card">
-
-          <img
-            id="screen1"
-            src="https://github.com/Jaypsmall/DemoniWifi/blob/master/assets/DemoniWifi_assets.png?raw=true"
-            alt="DemoniWifi Android interface">
-
-        </div>
-
-      </div>
-
+    <!-- HERO BANNER IMAGE -->
+    <div class="hero-image-container">
+      <img src="assets/demoni-wifi.png" alt="DemoniWifi Banner" class="hero-banner-img">
     </div>
 
   </section>
 
+  <!-- =========================================================
+       STATS
+  ========================================================= -->
+  <section class="stats">
+    <div class="stat">
+      <strong>06</strong>
+      <span>MÓDULOS CLAVE</span>
+    </div>
+    <div class="stat">
+      <strong>SCAN</strong>
+      <span>TIEMPO REAL</span>
+    </div>
+    <div class="stat">
+      <strong>SEQ</strong>
+      <span>PRUEBAS EN COLA</span>
+    </div>
+    <div class="stat">
+      <strong>v1.0.6</strong>
+      <span>EDICIÓN ACTUAL</span>
+    </div>
+  </section>
 
-  <!-- =========================
+  <!-- =========================================================
+       SCREENSHOTS / INTERFACE
+  ========================================================= -->
+  <section id="interface" class="section">
+
+    <div class="section-heading">
+      <span class="section-label">// INTERFAZ</span>
+      <h2>Capturas y <span>Escáner.</span></h2>
+      <p>Vista de la interfaz de DemoniWifi para análisis y control de redes.</p>
+    </div>
+
+    <div class="screenshots-grid">
+      <div class="screenshot-card">
+        <img id="screen1" src="https://github.com/Jaypsmall/DemoniWifi/blob/master/assets/DemoniWifi_assets.png?raw=true" alt="Interfaz Android de DemoniWifi">
+      </div>
+    </div>
+
+  </section>
+
+  <!-- =========================================================
        FEATURES
-  ========================== -->
+  ========================================================= -->
+  <section id="features" class="section">
 
-  <section id="features">
+    <div class="section-heading">
+      <span class="section-label">// CARACTERÍSTICAS</span>
+      <h2>Análisis Wi-Fi. <span>Control directo.</span></h2>
+      <p>Funciones pensadas para escaneo inalámbrico y pruebas autorizadas.</p>
+    </div>
 
-    <div class="container">
+    <div class="feature-grid">
 
-      <h2 class="section-title">
+      <article class="feature-card">
+        <div class="feature-number">01</div>
+        <div class="feature-icon">📡</div>
+        <h3>Escaneo de Redes Wi-Fi</h3>
+        <p>Explora redes inalámbricas cercanas mostrando SSID, intensidad de señal y datos de seguridad en tiempo real.</p>
+      </article>
 
-        📡 <span>Features</span>
+      <article class="feature-card">
+        <div class="feature-number">02</div>
+        <div class="feature-icon">🎯</div>
+        <h3>Selección de Objetivos</h3>
+        <p>Elige redes concretas de los resultados del escaneo para realizar pruebas controladas y autorizadas.</p>
+      </article>
 
-      </h2>
+      <article class="feature-card">
+        <div class="feature-number">03</div>
+        <div class="feature-icon">🔑</div>
+        <h3>Prueba de Credenciales</h3>
+        <p>Verifica credenciales suministradas frente a redes dentro de entornos autorizados.</p>
+      </article>
 
+      <article class="feature-card">
+        <div class="feature-number">04</div>
+        <div class="feature-icon">⚙️</div>
+        <h3>Pruebas Secuenciales</h3>
+        <p>Organiza varios objetivos seleccionados en operaciones secuenciales controladas.</p>
+      </article>
 
-      <div class="features">
+      <article class="feature-card">
+        <div class="feature-number">05</div>
+        <div class="feature-icon">📊</div>
+        <h3>Estado en Vivo</h3>
+        <p>Sigue el avance de la operación en curso mediante indicadores visuales en tiempo real.</p>
+      </article>
 
-
-        <div class="feature">
-
-          <div class="feature-icon">📡</div>
-
-          <h3>Wi-Fi Network Scanning</h3>
-
-          <p>
-            Scan nearby wireless networks and display
-            SSID, signal strength and security information
-            in real time.
-          </p>
-
-        </div>
-
-
-        <div class="feature">
-
-          <div class="feature-icon">🎯</div>
-
-          <h3>Target Selection</h3>
-
-          <p>
-            Select specific networks from the scan results
-            for controlled and authorized testing.
-          </p>
-
-        </div>
-
-
-        <div class="feature">
-
-          <div class="feature-icon">🔑</div>
-
-          <h3>Credential Testing</h3>
-
-          <p>
-            Test supplied credentials against networks
-            in authorized environments.
-          </p>
-
-        </div>
-
-
-        <div class="feature">
-
-          <div class="feature-icon">⚙️</div>
-
-          <h3>Sequential Testing</h3>
-
-          <p>
-            Organize multiple selected targets into
-            controlled sequential test operations.
-          </p>
-
-        </div>
-
-
-        <div class="feature">
-
-          <div class="feature-icon">📊</div>
-
-          <h3>Live Status</h3>
-
-          <p>
-            Monitor the current operation through
-            real-time visual status indicators.
-          </p>
-
-        </div>
-
-
-        <div class="feature">
-
-          <div class="feature-icon">😈</div>
-
-          <h3>Demonic Interface</h3>
-
-          <p>
-            Custom dark and light themes with a
-            dedicated Demoni visual identity.
-          </p>
-
-        </div>
-
-
-      </div>
+      <article class="feature-card">
+        <div class="feature-number">06</div>
+        <div class="feature-icon">😈</div>
+        <h3>Interfaz Demoníaca</h3>
+        <p>Temas claro y oscuro con la identidad visual de la familia Demoni.</p>
+      </article>
 
     </div>
 
   </section>
 
-
-  <!-- =========================
+  <!-- =========================================================
        REQUIREMENTS
-  ========================== -->
+  ========================================================= -->
+  <section id="requirements" class="section requirements-section">
 
-  <section
-    id="requirements"
-    class="requirements">
+    <div class="section-heading">
+      <span class="section-label">// REQUISITOS DEL SISTEMA</span>
+      <h2>Listos para la <span>ejecución.</span></h2>
+      <p>Comprueba los requisitos básicos antes de lanzar el escaneo o las pruebas.</p>
+    </div>
 
-    <div class="container">
-
-      <h2 class="section-title">
-
-        🛠️ <span>Requirements</span>
-
-      </h2>
-
-
-      <div class="requirements-box">
-
-
-        <div class="requirement">
-
-          <div class="requirement-icon">📱</div>
-
-          <strong>Android Device</strong>
-
-          <p>
-            Compatible Android device with Wi-Fi support
-          </p>
-
-        </div>
-
-
-        <div class="requirement">
-
-          <div class="requirement-icon">📡</div>
-
-          <strong>Wi-Fi Access</strong>
-
-          <p>
-            Wi-Fi enabled for network discovery
-          </p>
-
-        </div>
-
-
-        <div class="requirement">
-
-          <div class="requirement-icon">🔐</div>
-
-          <strong>Authorized Testing</strong>
-
-          <p>
-            Use only on networks you own or are authorized to test
-          </p>
-
-        </div>
-
-
+    <div class="requirements-box">
+      <div class="requirement">
+        <div class="requirement-icon">📱</div>
+        <strong>Dispositivo Android</strong>
+        <p>Dispositivo Android compatible con soporte Wi-Fi</p>
       </div>
 
+      <div class="requirement">
+        <div class="requirement-icon">📡</div>
+        <strong>Acceso Wi-Fi</strong>
+        <p>Wi-Fi activado para el descubrimiento de redes</p>
+      </div>
+
+      <div class="requirement">
+        <div class="requirement-icon">🔐</div>
+        <strong>Uso Autorizado</strong>
+        <p>Emplea la herramienta solo en redes propias o con autorización</p>
+      </div>
     </div>
 
   </section>
 
-
-  <!-- =========================
+  <!-- =========================================================
        NOTICE
-  ========================== -->
-
-  <section>
-
-    <div class="container">
-
-      <div class="notice">
-
-        <div class="notice-icon">🛡️</div>
-
-        <div>
-
-          <h3>Authorized Use Only</h3>
-
-          <p>
-            DemoniWifi is intended for educational purposes
-            and authorized Wi-Fi security testing in private
-            or controlled environments.
-          </p>
-
-        </div>
-
+  ========================================================= -->
+  <section class="section">
+    <div class="notice">
+      <div class="notice-icon">🛡️</div>
+      <div>
+        <h3>Uso Autorizado Únicamente</h3>
+        <p>DemoniWifi está destinado a fines educativos y pruebas de seguridad Wi-Fi autorizadas en entornos privados o controlados.</p>
       </div>
-
     </div>
-
   </section>
+</main>
 
-
-  <!-- =========================
-       FOOTER
-  ========================== -->
-
-  <footer>
-
-    <div class="container">
-
-      <div class="footer-logo">
-
-        <span class="de">De</span><span class="moni">moni</span><span class="wifi">Wifi</span>
-
-      </div>
-
-
-      <div class="version">
-        Demonic Edition · v1.0.6
-      </div>
-
-
-      <p>
-        Wi-Fi scanning, testing and network experimentation.
-      </p>
-
-
-      <p>
-        Developed by Jayliz &amp; Demoni-Team
-      </p>
-
-
-      <p>
-        © 2026 Jaypsmall
-      </p>
-
+<!-- =========================================================
+     FOOTER
+========================================================= -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-logo">
+      <span class="de">De</span><span class="moni">moni</span><span class="wifi">Wifi</span>
     </div>
+    <div class="version">Edición Demoníaca · v1.0.6</div>
+    <p>Escaneo Wi-Fi, pruebas y experimentación en red.</p>
+    <p>Desarrollado por Jayliz &amp; Demoni-Team</p>
+    <p>© 2026 Jaypsmall</p>
+  </div>
+</footer>
 
-  </footer>
-
-
-  <!-- =========================
-       NAVBAR + THEME LOGIC
-  ========================== -->
-
-  <script>
-
+<!-- =========================================================
+     JAVASCRIPT (Dropdown + Theme)
+========================================================= -->
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
     const body = document.body;
+    const themeButton = document.getElementById("themeButton");
+    const appsButton = document.getElementById("appsButton");
+    const appsDropdown = document.getElementById("appsDropdown");
+    const themeColor = document.querySelector('meta[name="theme-color"]');
 
-    const button =
-      document.getElementById("themeButton");
-
-    const appsButton =
-      document.getElementById("appsButton");
-
-    const appsDropdown =
-      document.getElementById("appsDropdown");
-
-
-    /* =================================================
-       THEME
-    ================================================= */
-
-    let lightMode =
-      localStorage.getItem("demoniwifi-theme") === "light";
-
+    let lightMode = localStorage.getItem("demoniwifi-theme") === "light";
 
     function applyTheme() {
-
-      body.classList.toggle(
-        "light",
-        lightMode
-      );
-
-
-      if (lightMode) {
-
-        button.textContent = "🌙";
-
-        button.setAttribute(
-          "aria-pressed",
-          "true"
-        );
-
-        document
-          .querySelector('meta[name="theme-color"]')
-          .setAttribute(
-            "content",
-            "#d1d5d8"
-          );
-
-      } else {
-
-        button.textContent = "☀️";
-
-        button.setAttribute(
-          "aria-pressed",
-          "false"
-        );
-
-        document
-          .querySelector('meta[name="theme-color"]')
-          .setAttribute(
-            "content",
-            "#070707"
-          );
+      body.classList.toggle("light", lightMode);
+      themeButton.textContent = lightMode ? "🌙" : "☀️";
+      themeButton.setAttribute("aria-label", lightMode ? "Cambiar a tema oscuro" : "Cambiar a tema claro");
+      themeButton.setAttribute("aria-pressed", String(lightMode));
+      if (themeColor) {
+        themeColor.setAttribute("content", lightMode ? "#D1D5D8" : "#05070A");
       }
-
     }
-
-
-    button.addEventListener(
-      "click",
-      () => {
-
-        lightMode = !lightMode;
-
-        localStorage.setItem(
-          "demoniwifi-theme",
-          lightMode
-            ? "light"
-            : "dark"
-        );
-
-        applyTheme();
-
-      }
-    );
-
-
-    /* =================================================
-       DEMONI APPS DROPDOWN
-    ================================================= */
-
-    appsButton.addEventListener(
-      "click",
-      (event) => {
-
-        event.stopPropagation();
-
-        const isOpen =
-          appsDropdown.classList.toggle(
-            "open"
-          );
-
-        appsButton.setAttribute(
-          "aria-expanded",
-          String(isOpen)
-        );
-
-      }
-    );
-
-
-    /* =================================================
-       CLOSE DROPDOWN OUTSIDE
-    ================================================= */
-
-    document.addEventListener(
-      "click",
-      (event) => {
-
-        if (
-          !appsDropdown.contains(event.target) &&
-          !appsButton.contains(event.target)
-        ) {
-
-          appsDropdown.classList.remove(
-            "open"
-          );
-
-          appsButton.setAttribute(
-            "aria-expanded",
-            "false"
-          );
-
-        }
-
-      }
-    );
-
-
-    /* =================================================
-       CLOSE DROPDOWN AFTER APP SELECTION
-    ================================================= */
-
-    document
-      .querySelectorAll(".app-item")
-      .forEach((item) => {
-
-        item.addEventListener(
-          "click",
-          () => {
-
-            appsDropdown.classList.remove(
-              "open"
-            );
-
-            appsButton.setAttribute(
-              "aria-expanded",
-              "false"
-            );
-
-          }
-        );
-
-      });
-
-
-    /* =================================================
-       INITIAL THEME
-    ================================================= */
 
     applyTheme();
 
-  </script>
+    themeButton.addEventListener("click", function () {
+      lightMode = !lightMode;
+      localStorage.setItem("demoniwifi-theme", lightMode ? "light" : "dark");
+      applyTheme();
+    });
+
+    appsButton.addEventListener("click", function (event) {
+      event.preventDefault();
+      event.stopPropagation();
+      const isOpen = appsDropdown.classList.contains("show");
+      appsDropdown.classList.toggle("show", !isOpen);
+      appsButton.setAttribute("aria-expanded", String(!isOpen));
+    });
+
+    document.addEventListener("click", function (event) {
+      if (!event.target.closest(".apps-menu")) {
+        appsDropdown.classList.remove("show");
+        appsButton.setAttribute("aria-expanded", "false");
+      }
+    });
+
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") {
+        appsDropdown.classList.remove("show");
+        appsButton.setAttribute("aria-expanded", "false");
+      }
+    });
+  });
+</script>
 
 </body>
 </html>
