@@ -349,6 +349,31 @@ img {
   box-shadow: 0 0 10px var(--accent-red);
 }
 
+.hero-title-stack {
+  display: flex;
+  flex-direction: column;
+  font-size: clamp(38px, 5.2vw, 64px);
+  font-weight: 800;
+  line-height: 1.03;
+  letter-spacing: -1.5px;
+  margin-bottom: 14px;
+}
+
+.title-de {
+  color: var(--accent-red);
+  text-shadow: 0 0 22px rgba(255, 32, 32, 0.35);
+}
+
+.title-moni {
+  color: var(--accent-yellow);
+  text-shadow: 0 0 22px rgba(240, 202, 0, 0.3);
+}
+
+.title-draw,
+.title-wifi {
+  color: var(--text);
+}
+
 .hero-subtitle {
   font-size: 18px;
   color: var(--text);
