@@ -1,66 +1,74 @@
-# 😈 DemoniWifi 📡   ![Android](https://img.shields.io/badge/Android-181717?style=flat&logo=android&logoColor=green) ![Kotlin](https://img.shields.io/badge/Kotlin-181717?style=flat&logo=kotlin&logoColor=C81AEE) <a href="https://kotlinlang.org" target="_blank"><img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/kotlin/kotlin-original.svg" height="30" alt="Kotlin" />
+# 😈 DemoniWifi 📡
 
-**😈 DemoniWifi** Es una aplicación móvil con una interfaz temática diseñada para pruebas de red y auditorías de conexión Wi-Fi. La herramienta permite gestionar escaneos de redes cercanas y ejecutar secuencias de prueba con credenciales predefinidas.
+[![Android](https://img.shields.io/badge/Android-Kotlin-181717?style=flat&logo=android&logoColor=00FF66)](https://developer.android.com/)
+[![Kotlin](https://img.shields.io/badge/Language-Kotlin-181717?style=flat&logo=kotlin&logoColor=C81AEE)](https://kotlinlang.org/)
+[![Status](https://img.shields.io/badge/Release-v1.0.666-181717?style=flat&logo=github&logoColor=FFFFFF)](https://github.com/Jaypsmall/DemoniWifi/releases)
+[![Ads](https://img.shields.io/badge/Ads-None-181717?style=flat)](#)
 
+**😈 DemoniWifi** es una utilidad móvil en Kotlin orientada a pruebas de red y auditorías de conexión Wi-Fi en entornos controlados. Permite inspeccionar puntos de acceso cercanos, gestionar listas de objetivos y ejecutar secuencias de prueba con credenciales configurables.
 
-<a href="https://github.com/Jaypsmall/DemoniWifi/releases/download/android/DemoniWifi_v1.0.666.apk">
-    <img src="https://img.shields.io/badge/📥_DESCARGAR_DEMONIWIFI_v1.0.666_APK-181717?style=for-the-badge&logo=android&logoColor=00FF66" alt="Descargar APK">
+<p>
+  <a href="https://github.com/Jaypsmall/DemoniWifi/releases/download/android/DemoniWifi_v1.0.666.apk">
+    <img src="https://img.shields.io/badge/📥_Descargar_APK_v1.0.666-181717?style=for-the-badge&logo=android&logoColor=00FF66" alt="Descargar APK">
   </a>
+</p>
 
+<p>
+  <a href="https://github.com/Jaypsmall/DemoniWifi/issues/new">
+    <img src="https://img.shields.io/badge/🐛_Reportar_fallo_/_Sugerir-1F2937?style=for-the-badge&logo=github&logoColor=FFFFFF" alt="Reportar fallo o sugerir">
+  </a>
+  <a href="https://github.com/Jaypsmall/DemoniWifi/discussions">
+    <img src="https://img.shields.io/badge/💬_Discussions-Feedback_y_PRs-111827?style=for-the-badge&logo=githubdiscussions&logoColor=FFFFFF" alt="Discussions">
+  </a>
+</p>
+
+> **💬 Feedback y aportes:** 100% gratis y sin anuncios. Si la pruebas en tu laboratorio o revisas el código, deja un reporte en **Issues**, abre un hilo en **Discussions** o envía un **Pull Request** indicando dispositivo, versión de Android y contexto de prueba.
 
 ---
 
 <p align="center">
-  <img src="https://github.com/Jaypsmall/DemoniWifi/blob/master/assets/DemoniWifi_assets.png" width="99%" />
+  <img src="https://github.com/Jaypsmall/DemoniWifi/blob/master/assets/DemoniWifi_assets.png" width="99%" alt="Vista previa de DemoniWifi" />
 </p>
 
 ---
 
 ## 🚀 Características principales
 
-* **Escaneo de red (Wi-Fi Dimension):** Muestra las redes Wi-Fi disponibles en tiempo real, especificando el SSID, la intensidad de la señal (RSSI) y el protocolo de seguridad (WPA2, OPEN, etc.).
-
-* **Ataque masivo/secuencial:** Permite seleccionar varias redes objetivo para realizar pruebas de autenticación encadenadas.
-
-* **Inyección de claves por lotes:** Permite probar credenciales universales o parámetros de prueba secuencialmente en puntos de acceso seleccionados.
-
-* **Interfaz personalizada:** Estilo visual con temas e indicadores de estado en tiempo real (Procesando almas...*, *Conectando estilo clásico...*, *Ritual de conexión completado*).
- 
----
-
-## 🛠️ Instrucciones de uso 
-
-1. **Dimensiones de escaneo:** Toque el botón superior para actualizar la lista de redes detectadas. 
-
-2. **Seleccionar objetivos:** Marque la casilla junto a las redes que desea auditar. 
-
-3. **Ingresar credenciales:** Ingrese la clave de prueba en el campo *Clave de Abyss (General)*. 
-
-4. **Ejecutar:** Presione **INVOCAR ATAQUE SECUENCIAL** para iniciar la secuencia de prueba en los objetivos seleccionados.
+* **Escaneo de red (Wi-Fi Dimension):** Listado en tiempo real de redes detectadas con SSID, intensidad de señal (RSSI) y protocolo de seguridad (`WPA2`, `OPEN`, etc.).
+* **Selección secuencial:** Gestión de múltiples objetivos para pruebas de autenticación encadenadas.
+* **Pruebas por lotes:** Ejecución ordenada de credenciales de prueba sobre los puntos de acceso seleccionados.
+* **Telemetría de interfaz:** Indicadores de estado en tiempo real durante el ciclo de prueba (*Procesando almas...*, *Conectando estilo clásico...*, *Ritual de conexión completado*).
 
 ---
 
-## 🔗 Familia Demoni Apps
+## 🛠️ Instrucciones de uso
 
-* **😈 DemoniTalk:** [https://jaypsmall.github.io/DemoniTalk/](https://jaypsmall.github.io/DemoniTalk/) — Edición estándar.
-* **👑 DemoniTalk Pro:** [https://jaypsmall.github.io/DemoniTalk-Pro/](https://jaypsmall.github.io/DemoniTalk-Pro/) — Edición profesional con doble reconocimiento de voz, accesibilidad y modo IA.
-* **🎨 DemoniDraw:** [https://jaypsmall.github.io/DemoniDraw/](https://jaypsmall.github.io/DemoniDraw/) — Automatización por gestos y figuras preconfiguradas (aplicación actual).
-* **📡 DemoniWifi:** [https://jaypsmall.github.io/DemoniWifi/](https://jaypsmall.github.io/DemoniWifi/) — Utilidades WiFi.
-
----
-
-## 📄 Licencia & Copyright
-
-Copyright © 2026. Todos los derechos reservados. El código fuente de esta aplicación es propiedad privada del desarrollador. Se prohíbe la reproducción, distribución o modificación no autorizada de este software. 
-
-***Desarrollado con 💜 por un desarrollador independiente.***
+1. **Actualizar escaneo:** Pulsa el control superior para refrescar las redes visibles.
+2. **Seleccionar objetivos:** Marca las casillas de los puntos de acceso incluidos en la prueba.
+3. **Configurar credenciales:** Introduce el valor de prueba en *Clave de Abyss (General)*.
+4. **Ejecutar:** Pulsa **INVOCAR ATAQUE SECUENCIAL** para iniciar la cola configurada.
 
 ---
 
-## 👥 Creditos
+## 🔗 Ecosistema Demoni Apps
 
-Desarrollado por **Jaypsmall y Demoni-Team**
+| Aplicación | Enlace | Descripción |
+| :--- | :--- | :--- |
+| **😈 DemoniTalk** | [GitHub Pages](https://jaypsmall.github.io/DemoniTalk/) | Edición estándar. |
+| **👑 DemoniTalk Pro** | [GitHub Pages](https://jaypsmall.github.io/DemoniTalk-Pro/) | Doble reconocimiento de voz, accesibilidad y modo IA. |
+| **🎨 DemoniDraw** | [GitHub Pages](https://jaypsmall.github.io/DemoniDraw/) | Automatización mediante gestos y figuras preconfiguradas. |
+| **📡 DemoniWifi** *(actual)* | [GitHub Pages](https://jaypsmall.github.io/DemoniWifi/) | Utilidades y auditoría Wi-Fi. |
 
 ---
 
-> **Aviso:** Esta herramienta ha sido diseñada exclusivamente con fines educativos y para realizar pruebas en entornos privados o autorizados.
+## 📄 Licencia y autoría
+
+Copyright © 2026 **Jaypsmall** y **Demoni-Team**. Todos los derechos reservados sobre la marca y los binarios publicados. Si deseas habilitar contribuciones formales y bifurcaciones sin ambigüedades legales en el repositorio, añade un archivo `LICENSE` explícito (por ejemplo, MIT o Apache-2.0) en la raíz del proyecto; en caso contrario, el uso queda restringido a los términos indicados en este repositorio.
+
+---
+
+## 👥 Créditos
+
+Desarrollado por **Jaypsmall** y **Demoni-Team**.
+
+> **⚠️ Aviso de uso responsable:** Herramienta concebida exclusivamente para fines educativos y pruebas en redes propias o con autorización expresa por escrito.
