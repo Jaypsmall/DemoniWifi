@@ -26,18 +26,26 @@
 
 ---
 
-<p align="center">
-  <img src="https://github.com/Jaypsmall/DemoniWifi/blob/master/assets/DemoniWifi_assets.png" width="99%" alt="Vista previa de DemoniWifi" />
-</p>
+## 📸 Capturas de pantalla
+
+### Modo oscuro
+| Menú | Interfaz | Detalles |
+| :---: | :---: | :---: |
+| <img src="assets/01_menu_oscuro.png" alt="Menú modo oscuro" width="260"> | <img src="assets/02_interfaz_ocuro.png" alt="Interfaz modo oscuro" width="260"> | <img src="assets/03_detalles_oscuro.png" alt="Detalles modo oscuro" width="260"> |
+
+### Modo claro
+| Menú | Interfaz | Detalles |
+| :---: | :---: | :---: |
+| <img src="assets/04_menu_claro.png" alt="Menú modo claro" width="260"> | <img src="assets/05_interfaz_claro.png" alt="Interfaz modo claro" width="260"> | <img src="assets/06_detalles_claro.png" alt="Detalles modo claro" width="260"> |
 
 ---
 
 ## 🚀 Características principales
 
-* **Escaneo de red (Wi-Fi Dimension):** Listado en tiempo real de redes detectadas con SSID, intensidad de señal (RSSI) y protocolo de seguridad (`WPA2`, `OPEN`, etc.).
-* **Selección secuencial:** Gestión de múltiples objetivos para pruebas de autenticación encadenadas.
-* **Pruebas por lotes:** Ejecución ordenada de credenciales de prueba sobre los puntos de acceso seleccionados.
-* **Telemetría de interfaz:** Indicadores de estado en tiempo real durante el ciclo de prueba (*Procesando almas...*, *Conectando estilo clásico...*, *Ritual de conexión completado*).
+- **Escaneo de red (Wi-Fi Dimension):** Listado en tiempo real de redes detectadas con SSID, intensidad de señal (RSSI) y protocolo de seguridad (`WPA2`, `OPEN`, etc.).
+- **Selección secuencial:** Gestión de múltiples objetivos para pruebas de autenticación encadenadas.
+- **Pruebas por lotes:** Ejecución ordenada de credenciales de prueba sobre los puntos de acceso seleccionados.
+- **Telemetría de interfaz:** Indicadores de estado en tiempo real durante el ciclo de prueba (*Procesando almas...*, *Conectando estilo clásico...*, *Ritual de conexión completado*).
 
 ---
 
