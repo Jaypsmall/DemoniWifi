@@ -145,6 +145,7 @@
 
   </section>
 
+
   <!-- =========================================================
        STATS
   ========================================================= -->
@@ -175,12 +176,23 @@
     <div class="section-heading">
       <span class="section-label">// INTERFAZ</span>
       <h2>Capturas y <span>Escáner.</span></h2>
-      <p>Vista de la interfaz de DemoniWifi para análisis y control de redes.</p>
+      <p>Vista de la interfaz de DemoniWifi en modos oscuro y claro (se adaptan al tema activo).</p>
     </div>
 
     <div class="screenshots-grid">
       <div class="screenshot-card">
-        <img id="screen1" src="https://github.com/Jaypsmall/DemoniWifi/blob/master/assets/DemoniWifi_assets.png?raw=true" alt="Interfaz Android de DemoniWifi">
+        <img id="screen1" src="https://raw.githubusercontent.com/Jaypsmall/DemoniWifi/master/assets/01_menu_oscuro.png" alt="Menú de DemoniWifi">
+        <span class="screenshot-caption">Menú</span>
+      </div>
+
+      <div class="screenshot-card">
+        <img id="screen2" src="https://raw.githubusercontent.com/Jaypsmall/DemoniWifi/master/assets/02_interfaz_ocuro.png" alt="Interfaz de escaneo de DemoniWifi">
+        <span class="screenshot-caption">Interfaz</span>
+      </div>
+
+      <div class="screenshot-card">
+        <img id="screen3" src="https://raw.githubusercontent.com/Jaypsmall/DemoniWifi/master/assets/03_detalles_oscuro.png" alt="Detalles de red en DemoniWifi">
+        <span class="screenshot-caption">Detalles</span>
       </div>
     </div>
 
@@ -308,7 +320,7 @@
 </footer>
 
 <!-- =========================================================
-     JAVASCRIPT (Dropdown + Theme)
+     JAVASCRIPT (Dropdown + Theme + Screenshots)
 ========================================================= -->
 <script>
   document.addEventListener("DOMContentLoaded", function () {
@@ -317,6 +329,25 @@
     const appsButton = document.getElementById("appsButton");
     const appsDropdown = document.getElementById("appsDropdown");
     const themeColor = document.querySelector('meta[name="theme-color"]');
+
+    const baseAssetUrl = "https://raw.githubusercontent.com/Jaypsmall/DemoniWifi/master/assets/";
+    const screens = {
+      dark: [
+        `${baseAssetUrl}01_menu_oscuro.png`,
+        `${baseAssetUrl}02_interfaz_ocuro.png`,
+        `${baseAssetUrl}03_detalles_oscuro.png`
+      ],
+      light: [
+        `${baseAssetUrl}04_menu_claro.png`,
+        `${baseAssetUrl}05_interfaz_claro.png`,
+        `${baseAssetUrl}06_detalles_claro.png`
+      ]
+    };
+
+    const heroImg = document.querySelector(".hero-banner-img");
+    const screen1 = document.getElementById("screen1");
+    const screen2 = document.getElementById("screen2");
+    const screen3 = document.getElementById("screen3");
 
     let lightMode = localStorage.getItem("demoniwifi-theme") === "light";
 
@@ -328,6 +359,12 @@
       if (themeColor) {
         themeColor.setAttribute("content", lightMode ? "#D1D5D8" : "#05070A");
       }
+
+      const palette = lightMode ? screens.light : screens.dark;
+      if (heroImg) heroImg.src = palette[0];
+      if (screen1) screen1.src = palette[0];
+      if (screen2) screen2.src = palette[1];
+      if (screen3) screen3.src = palette[2];
     }
 
     applyTheme();
