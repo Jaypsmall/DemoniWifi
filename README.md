@@ -2,7 +2,7 @@
 
 [![Android](https://img.shields.io/badge/Android-Kotlin-181717?style=flat&logo=android&logoColor=00FF66)](https://developer.android.com/)
 [![Kotlin](https://img.shields.io/badge/Language-Kotlin-181717?style=flat&logo=kotlin&logoColor=C81AEE)](https://kotlinlang.org/)
-[![Status](https://img.shields.io/badge/Release-v1.0.666-181717?style=flat&logo=github&logoColor=FFFFFF)](https://github.com/Jaypsmall/DemoniWifi/releases)
+[![Status](https://img.shields.io/badge/Release-v1.0.666-181717?style=flat&logo=github&logoColor=yellow)](https://github.com/Jaypsmall/DemoniWifi/releases)
 [![Ads](https://img.shields.io/badge/Ads-None-181717?style=flat)](#)
 
 **😈 DemoniWifi** es una utilidad móvil en Kotlin orientada a pruebas de red y auditorías de conexión Wi-Fi en entornos controlados. Permite inspeccionar puntos de acceso cercanos, gestionar listas de objetivos y ejecutar secuencias de prueba con credenciales configurables.
@@ -15,7 +15,7 @@
 
 <p>
   <a href="https://github.com/Jaypsmall/DemoniWifi/issues/new">
-    <img src="https://img.shields.io/badge/🐛_Reportar_fallo_/_Sugerir-1F2937?style=for-the-badge&logo=github&logoColor=FFFFFF" alt="Reportar fallo o sugerir">
+    <img src="https://img.shields.io/badge/🐛_Reportar_fallo_/_Sugerir-1F2937?style=for-the-badge&logo=github&logoColor=yellow" alt="Reportar fallo o sugerir">
   </a>
   <a href="https://github.com/Jaypsmall/DemoniWifi/discussions">
     <img src="https://img.shields.io/badge/💬_Discussions-Feedback_y_PRs-111827?style=for-the-badge&logo=githubdiscussions&logoColor=FFFFFF" alt="Discussions">
