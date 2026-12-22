@@ -549,7 +549,7 @@ img {
 ========================================================= */
 .screenshots-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
   gap: 20px;
 }
 
@@ -587,8 +587,8 @@ img {
   background: var(--bg-card);
   border: 1px solid var(--border);
   border-radius: 16px;
-  padding: 26px;
-  position: relative;
+  padding: 10px;
+  box-shadow: 0 10px 30px var(--shadow);
   transition: transform 0.25s ease, border-color 0.25s ease;
 }
 
