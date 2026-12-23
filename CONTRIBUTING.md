@@ -1,20 +1,20 @@
 # Contributing to DemoniWifi
 
-Contributions are welcome, whether it's bug reports, UI polish, performance tweaks, or docs.
+Contributions are welcome for bug reports, UI improvements, performance tweaks, and documentation.
 
 ## Code of Conduct
-This project follows the **Contributor Covenant** Code of Conduct (`CODE_OF_CONDUCT.md`). By participating, you agree to keep interactions respectful and constructive.
+This project follows the Contributor Covenant (`CODE_OF_CONDUCT.md`). Keep all interactions respectful and constructive.
 
 ## How to Contribute
-1. **Fork** the repository and create a feature or fix branch from `main`.
-2. **Keep changes focused** — one clear purpose per Pull Request.
-3. **Test on real hardware/emulators** when possible (include Android version, device model, and root status in your PR).
-4. **Never commit secrets** (API keys, tokens, credentials, or private network data).
-5. **Open a Pull Request** using `.github/PULL_REQUEST_TEMPLATE.md`.
+1. Fork the repository and create a branch from `master`.
+2. Keep each Pull Request focused on a single change.
+3. Test on real devices or emulators when possible, and report device model, Android version, and root status.
+4. Never commit API keys, tokens, credentials, or private network data.
+5. Open a Pull Request using `.github/PULL_REQUEST_TEMPLATE.md`.
 
 ## Reporting Bugs & Security
-- **Bugs:** Open an issue with `.github/ISSUE_TEMPLATE/bug_report.md` and attach logs/screenshots if available.
-- **Security vulnerabilities:** Do **not** open a public issue. Follow `SECURITY.md`.
+- **Bugs:** Use `.github/ISSUE_TEMPLATE/bug_report.md` with logs or screenshots.
+- **Security vulnerabilities:** Do not open a public issue; follow `SECURITY.md`.
 
-## Scope & Responsible Use
-Network and Wi-Fi diagnostics tools must only be tested on authorized environments. PRs that add unauthorized scanning, abuse, or evasion features will be rejected.
+## Responsible Use
+Wi-Fi diagnostics tools may only be tested on networks you own or have explicit permission to audit. Pull Requests adding unauthorized scanning, abuse, or evasion will be rejected.
