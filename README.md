@@ -29,9 +29,8 @@
 ## 📸 Capturas de pantalla
 
 ### Modo oscuro
-| Menú | Interfaz | Detalles |
-| :---: | :---: | :---: |
-| <img src="assets/01_menu_oscuro.png" alt="Menú modo oscuro" width="260"> | <img src="assets/02_interfaz_ocuro.png" alt="Interfaz modo oscuro" width="260"> | <img src="assets/03_detalles_oscuro.png" alt="Detalles modo oscuro" width="260"> |
+
+<img src="assets/01_menu_oscuro.png" alt="Menú modo oscuro" width="260"> | <img src="assets/02_interfaz_ocuro.png" alt="Interfaz modo oscuro" width="260"> | <img src="assets/03_detalles_oscuro.png" alt="Detalles modo oscuro" width="260"> |
 
 ### Modo claro
 | Menú | Interfaz | Detalles |
