@@ -18,7 +18,7 @@ Examples of unacceptable behavior include:
 - Promoting unauthorized scanning, abuse, or misuse of Wi-Fi/network tools.
 
 ## Enforcement
-Instances of abusive, harassing, or otherwise unacceptable behavior may be reported to the project maintainer at **tu-correo@ejemplo.com**. All complaints will be reviewed and investigated promptly and fairly.
+Instances of abusive, harassing, or otherwise unacceptable behavior may be reported to the project maintainer at **pekipekistani22@gmail.com**. All complaints will be reviewed and investigated promptly and fairly.
 
 ## Attribution
 This Code of Conduct is adapted from the Contributor Covenant, version 2.1.
