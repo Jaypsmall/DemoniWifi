@@ -1,20 +1,24 @@
-# Contributing to DemoniWifi
+# Contributor Covenant Code of Conduct
 
-Contributions are welcome, whether it's bug reports, UI polish, performance tweaks, or docs.
+## Our Pledge
+We as members, contributors, and leaders pledge to make participation in our community a harassment-free experience for everyone, regardless of age, body size, visible or invisible disability, ethnicity, sex characteristics, gender identity and expression, level of experience, education, socio-economic status, nationality, personal appearance, race, religion, or sexual identity and orientation.
 
-## Code of Conduct
-This project follows the **Contributor Covenant** Code of Conduct (`CODE_OF_CONDUCT.md`). By participating, you agree to keep interactions respectful and constructive.
+## Our Standards
+Examples of behavior that contributes to a positive environment include:
+- Demonstrating empathy and kindness toward other people.
+- Being respectful of differing opinions, viewpoints, and experiences.
+- Giving and gracefully accepting constructive feedback.
+- Accepting responsibility and apologizing to those affected by our mistakes, and learning from the experience.
+- Focusing on what is best for the overall community.
 
-## How to Contribute
-1. **Fork** the repository and create a feature or fix branch from `main`.
-2. **Keep changes focused** — one clear purpose per Pull Request.
-3. **Test on real hardware/emulators** when possible (include Android version, device model, and root status in your PR).
-4. **Never commit secrets** (API keys, tokens, credentials, or private network data).
-5. **Open a Pull Request** using `.github/PULL_REQUEST_TEMPLATE.md`.
+Examples of unacceptable behavior include:
+- Trolling, insulting or derogatory comments, and personal or political attacks.
+- Public or private harassment.
+- Publishing others' private information without explicit permission.
+- Promoting unauthorized scanning, abuse, or misuse of Wi-Fi/network tools.
 
-## Reporting Bugs & Security
-- **Bugs:** Open an issue with `.github/ISSUE_TEMPLATE/bug_report.md` and attach logs/screenshots if available.
-- **Security vulnerabilities:** Do **not** open a public issue. Follow `SECURITY.md`.
+## Enforcement
+Instances of abusive, harassing, or otherwise unacceptable behavior may be reported to the project maintainer at **tu-correo@ejemplo.com**. All complaints will be reviewed and investigated promptly and fairly.
 
-## Scope & Responsible Use
-Network and Wi-Fi diagnostics tools must only be tested on authorized environments. PRs that add unauthorized scanning, abuse, or evasion features will be rejected.
+## Attribution
+This Code of Conduct is adapted from the Contributor Covenant, version 2.1.
