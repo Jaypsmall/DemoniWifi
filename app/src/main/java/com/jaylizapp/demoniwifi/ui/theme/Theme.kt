@@ -21,8 +21,8 @@ private val DemonicColorScheme = darkColorScheme(
     onPrimary = Color.White,
     onSecondary = Color.White,
     onTertiary = EvilBlack,
-    onBackground = DemonicRed,
-    onSurface = BloodRed
+    onBackground = SoulWhite,
+    onSurface = SoulWhite
 )
 
 private val LightColorScheme = lightColorScheme(
@@ -33,8 +33,8 @@ private val LightColorScheme = lightColorScheme(
     surface = Color.White,    // Blanco alma
     onPrimary = Color.White,
     onSecondary = Color.White,
-    onBackground = AshGrey,
-    onSurface = SoulWhite
+    onBackground = Color(0xFF1A1A1A), // Oscuro para legibilidad perfecta
+    onSurface = Color(0xFF1A1A1A)     // Oscuro para legibilidad perfecta
 )
 
 @Composable

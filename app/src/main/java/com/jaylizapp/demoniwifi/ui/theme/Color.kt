@@ -12,7 +12,10 @@ val SoulWhite = Color(0xFFE0E0E0)
 val ShinySilver = Color(0xFFD1D5D8)
 val PentagramGold = Color(0xFFF0CA00)
 
-// Aliases para el estilo DemoniTalk/Drawer
+// Aliases y oficiales Demoni Family
 val HellRed = BloodRed
 val AbyssBlack = EvilBlack
 val DemoniPurple = Color(0xFF9C27B0)
+val BrimstoneYellow = PentagramGold
+val DeepBlood = DemonicRed
+val Obsidian = HellGray
