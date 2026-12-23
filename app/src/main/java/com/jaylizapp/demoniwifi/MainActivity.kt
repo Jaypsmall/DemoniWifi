@@ -20,7 +20,13 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.pager.HorizontalPager
+import androidx.compose.foundation.pager.rememberPagerState
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Help
 import androidx.compose.material.icons.filled.*
@@ -31,6 +37,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shadow
 import androidx.compose.ui.graphics.luminance
@@ -39,19 +46,17 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.ui.geometry.Offset
 import androidx.core.content.ContextCompat
 import com.jaylizapp.demoniwifi.ui.theme.*
 import com.jaylizapp.demoniwifi.ui.menu.*
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.BorderStroke
 
 class MainActivity : ComponentActivity() {
@@ -102,6 +107,13 @@ fun DemonicWifiApp(wifiHelper: WifiHelper, networksState: MutableState<List<Wifi
     val networks by networksState
     
     val drawerState = rememberDrawerState(initialValue = DrawerValue.Closed)
+    val pagerState = rememberPagerState(pageCount = { 2 })
+    val attackLogs = remember { mutableStateListOf<String>() }
+
+    fun addLog(message: String) {
+        val timestamp = java.text.SimpleDateFormat("HH:mm:ss", java.util.Locale.getDefault()).format(java.util.Date())
+        attackLogs.add("[$timestamp] $message")
+    }
     
     var isDarkTheme by rememberSaveable { mutableStateOf(true) }
     var isEnglish by rememberSaveable { mutableStateOf(false) }
@@ -202,28 +214,41 @@ fun DemonicWifiApp(wifiHelper: WifiHelper, networksState: MutableState<List<Wifi
             }
         }
 
+        fun executeSequentialAttack() {
+            if (selectedSsids.isNotEmpty() && !isConnecting) {
+                isConnecting = true
+                scope.launch {
+                    pagerState.animateScrollToPage(1) // Deslizar automáticamente a la pantalla de logs
+                    addLog("🔥 INICIANDO RITUAL DE ATAQUE SECUENCIAL (${selectedSsids.size} objetivos)")
+                    for (ssid in selectedSsids) {
+                        addLog("🎯 Objetivo actual: $ssid")
+                        Toast.makeText(context, if (isEnglish) "Attacking $ssid..." else "Atacando $ssid...", Toast.LENGTH_SHORT).show()
+                        
+                        val finalPass = if (passwordInput.isNotEmpty()) {
+                            addLog("🔑 Usando Clave del Abismo ingresada manualmente.")
+                            passwordInput
+                        } else {
+                            wifiHelper.getWifiPasswordRoot(ssid) { log -> addLog(log) }
+                        }
+
+                        wifiHelper.connectToWifi(ssid, finalPass, context) { log -> addLog(log) }
+                        delay(8000)
+                    }
+                    isConnecting = false
+                    addLog("🏁 ATAQUE SECUENCIAL COMPLETADO")
+                    Toast.makeText(context, if (isEnglish) "Ritual Complete" else "Ritual Finalizado", Toast.LENGTH_LONG).show()
+                }
+            } else if (selectedSsids.isEmpty()) {
+                Toast.makeText(context, if (isEnglish) "Select targets first" else "Selecciona redes objetivo primero", Toast.LENGTH_SHORT).show()
+            }
+        }
+
         JaylizSlideMenuLayout(
             isDarkMode = isDarkTheme,
             versionText = "DemoniWifi v1.0.666",
             items = menuItems.map { item ->
                 if (item.id == "attack") {
-                    item.copy(onClick = {
-                        scope.launch {
-                            if (selectedSsids.isNotEmpty() && !isConnecting) {
-                                isConnecting = true
-                                for (ssid in selectedSsids) {
-                                    Toast.makeText(context, if (isEnglish) "Attacking $ssid..." else "Atacando $ssid...", Toast.LENGTH_SHORT).show()
-                                    val finalPass = passwordInput.ifEmpty { wifiHelper.getWifiPasswordRoot(ssid) }
-                                    wifiHelper.connectToWifi(ssid, finalPass, context)
-                                    delay(8000)
-                                }
-                                isConnecting = false
-                                Toast.makeText(context, if (isEnglish) "Ritual Complete" else "Ritual Finalizado", Toast.LENGTH_LONG).show()
-                            } else {
-                                Toast.makeText(context, if (isEnglish) "Select targets first" else "Selecciona redes objetivo primero", Toast.LENGTH_SHORT).show()
-                            }
-                        }
-                    })
+                    item.copy(onClick = { executeSequentialAttack() })
                 } else {
                     item
                 }
@@ -236,9 +261,9 @@ fun DemonicWifiApp(wifiHelper: WifiHelper, networksState: MutableState<List<Wifi
                 topBar = {
                     Column {
                         CenterAlignedTopAppBar(
-                            modifier = Modifier.height(100.dp),
+                            modifier = Modifier.height(95.dp),
                             title = {
-                                StyledTitle(fontSize = 30, showDevil = true, showAntenna = true)
+                                StyledTitle(fontSize = 28, showDevil = false, showAntenna = true)
                             },
                             navigationIcon = {
                                 IconButton(onClick = openMenu) {
@@ -250,17 +275,53 @@ fun DemonicWifiApp(wifiHelper: WifiHelper, networksState: MutableState<List<Wifi
                                 titleContentColor = Color.Unspecified
                             )
                         )
-                        Box(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(3.dp)
-                                .height(1.dp)
-                                .background(
-                                    brush = androidx.compose.ui.graphics.Brush.verticalGradient(
-                                        colors = listOf(ShinySilver, Color.Gray)
-                                    )
+
+                        // Pager Tab Row sin tintado amarillo molesto al seleccionar
+                        TabRow(
+                            selectedTabIndex = pagerState.currentPage,
+                            containerColor = if (isDarkTheme) Color(0xFF141417) else ShinySilver,
+                            contentColor = DemonicRed,
+                            divider = {
+                                Box(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .height(1.dp)
+                                        .background(DemonicRed.copy(alpha = 0.6f))
                                 )
-                        )
+                            }
+                        ) {
+                            val activeTabColor = DemonicRed
+                            val inactiveTabColor = if (isDarkTheme) SoulWhite else AbyssBlack
+
+                            Tab(
+                                selected = pagerState.currentPage == 0,
+                                onClick = { scope.launch { pagerState.animateScrollToPage(0) } },
+                                selectedContentColor = DemonicRed,
+                                unselectedContentColor = inactiveTabColor,
+                                text = { 
+                                    DemoniText(
+                                        text = if (isEnglish) "📡 Dimension" else "📡 Dimensión Wi-Fi", 
+                                        color = if (pagerState.currentPage == 0) activeTabColor else inactiveTabColor, 
+                                        hasShadow = true, 
+                                        fontSize = 13.sp 
+                                    ) 
+                                }
+                            )
+                            Tab(
+                                selected = pagerState.currentPage == 1,
+                                onClick = { scope.launch { pagerState.animateScrollToPage(1) } },
+                                selectedContentColor = DemonicRed,
+                                unselectedContentColor = inactiveTabColor,
+                                text = { 
+                                    DemoniText(
+                                        text = if (isEnglish) "📜 Logs (${attackLogs.size})" else "📜 Bitácora Logs (${attackLogs.size})", 
+                                        color = if (pagerState.currentPage == 1) activeTabColor else inactiveTabColor, 
+                                        hasShadow = true, 
+                                        fontSize = 13.sp 
+                                    ) 
+                                }
+                            )
+                        }
                     }
                 },
                 containerColor = MaterialTheme.colorScheme.background,
@@ -311,72 +372,93 @@ fun DemonicWifiApp(wifiHelper: WifiHelper, networksState: MutableState<List<Wifi
                                 (if(isEnglish) "PROCESSING SOULS..." else "PROCESANDO...") 
                             else 
                                 (if(isEnglish) "INVOKE SEQUENTIAL ATTACK" else "ATAQUE SECUENCIAL"),
-                            onClick = {
-                                if (selectedSsids.isNotEmpty() && !isConnecting) {
-                                    isConnecting = true
-                                    scope.launch {
-                                        for (ssid in selectedSsids) {
-                                            val finalPass = passwordInput.ifEmpty { wifiHelper.getWifiPasswordRoot(ssid) }
-                                            wifiHelper.connectToWifi(ssid, finalPass, context)
-                                            delay(8000)
-                                        }
-                                        isConnecting = false
-                                    }
-                                }
-                            },
+                            onClick = { executeSequentialAttack() },
                             isDarkMode = isDarkTheme,
                             enabled = !isConnecting
                         )
                     }
                 }
             ) { innerPadding ->
-                Column(
+                HorizontalPager(
+                    state = pagerState,
                     modifier = Modifier
                         .padding(innerPadding)
-                        .padding(horizontal = 8.dp)
-                        .padding(bottom = 8.dp)
                         .fillMaxSize()
-                ) {
-                    DemoniButton(
-                        text = if (isEnglish) "REFRESH WIFI DIMENSION" else "REFRESCAR DIMENSIÓN WIFI",
-                        onClick = { if (hasPermission) wifiHelper.startScan() },
-                        isDarkMode = isDarkTheme
-                    )
-
-                    Spacer(modifier = Modifier.height(8.dp))
-
-                    val headerShape = RoundedCornerShape(16.dp)
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .shadow(elevation = 6.dp, shape = headerShape, ambientColor = Color.Black, spotColor = Color.Black)
-                            .clip(headerShape)
-                            .background(Color(0xFF1E1E24))
-                            .border(1.2.dp, DemonicRed, shape = headerShape)
-                            .padding(vertical = 10.dp, horizontal = 12.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        DemoniText("SEL.", Modifier.weight(0.7f), color = PentagramGold, fontSize = 13.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center, hasShadow = true, isLightMode = false)
-                        DemoniText("SSID", Modifier.weight(3f), color = PentagramGold, fontSize = 13.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Start, hasShadow = true, isLightMode = false)
-                        DemoniText("RSSI", Modifier.weight(0.8f), color = PentagramGold, fontSize = 13.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center, hasShadow = true, isLightMode = false)
-                        DemoniText(if (isEnglish) "SEC." else "SEGUR.", Modifier.weight(1.2f), color = PentagramGold, fontSize = 13.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center, hasShadow = true, isLightMode = false)
-                    }
-
-                    Spacer(modifier = Modifier.height(4.dp))
-
-                    LazyColumn(modifier = Modifier.weight(1f).fillMaxWidth()) {
-                        items(networks) { network ->
-                            WifiRow(
-                                network = network,
-                                isSelected = selectedSsids.contains(network.ssid),
-                                onSelect = {
-                                    selectedSsids = if (selectedSsids.contains(network.ssid)) selectedSsids - network.ssid else selectedSsids + network.ssid
-                                },
-                                onDetailClick = {
-                                    selectedNetworkForDetails = network
-                                }
+                ) { page ->
+                    if (page == 0) {
+                        // SCREEN 1: DIMENSIÓN WIFI (LISTA Y ESCANEO)
+                        Column(
+                            modifier = Modifier
+                                .padding(horizontal = 8.dp)
+                                .padding(top = 4.dp, bottom = 8.dp)
+                                .fillMaxSize()
+                        ) {
+                            DemoniButton(
+                                text = if (isEnglish) "REFRESH WIFI DIMENSION" else "REFRESCAR DIMENSIÓN WIFI",
+                                onClick = { if (hasPermission) wifiHelper.startScan() },
+                                isDarkMode = isDarkTheme
                             )
+
+                            Spacer(modifier = Modifier.height(8.dp))
+
+                            val headerShape = RoundedCornerShape(16.dp)
+                            Row(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .shadow(elevation = 6.dp, shape = headerShape, ambientColor = Color.Black, spotColor = Color.Black)
+                                    .clip(headerShape)
+                                    .background(Color(0xFF1E1E24))
+                                    .border(1.2.dp, DemonicRed, shape = headerShape)
+                                    .padding(vertical = 10.dp, horizontal = 12.dp),
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                DemoniText("SEL.", Modifier.weight(0.7f), color = PentagramGold, fontSize = 13.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center, hasShadow = true, isLightMode = false)
+                                DemoniText("SSID", Modifier.weight(3f), color = PentagramGold, fontSize = 13.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Start, hasShadow = true, isLightMode = false)
+                                DemoniText("RSSI", Modifier.weight(0.8f), color = PentagramGold, fontSize = 13.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center, hasShadow = true, isLightMode = false)
+                                DemoniText(if (isEnglish) "SEC." else "SEGUR.", Modifier.weight(1.2f), color = PentagramGold, fontSize = 13.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center, hasShadow = true, isLightMode = false)
+                            }
+
+                            Spacer(modifier = Modifier.height(6.dp))
+
+                            val listContainerShape = RoundedCornerShape(16.dp)
+                            Surface(
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .fillMaxWidth()
+                                    .shadow(elevation = 6.dp, shape = listContainerShape, ambientColor = Color.Black, spotColor = Color.Black)
+                                    .clip(listContainerShape)
+                                    .border(1.2.dp, DemonicRed, shape = listContainerShape),
+                                color = if (isDarkTheme) Color(0xFF0F0F12) else Color.White
+                            ) {
+                                LazyColumn(modifier = Modifier.fillMaxSize()) {
+                                    items(networks) { network ->
+                                        WifiRow(
+                                            network = network,
+                                            isSelected = selectedSsids.contains(network.ssid),
+                                            onSelect = {
+                                                selectedSsids = if (selectedSsids.contains(network.ssid)) selectedSsids - network.ssid else selectedSsids + network.ssid
+                                            },
+                                            onDetailClick = {
+                                                selectedNetworkForDetails = network
+                                            }
+                                        )
+                                    }
+                                }
+                            }
                         }
+                    } else {
+                        // SCREEN 2: BITÁCORA DE ATAQUE Y LOGS EN TIEMPO REAL
+                        AttackLogsScreen(
+                            logs = attackLogs,
+                            isDarkTheme = isDarkTheme,
+                            isEnglish = isEnglish,
+                            onClearLogs = { attackLogs.clear() },
+                            onCopyLogs = {
+                                val fullLog = attackLogs.joinToString("\n")
+                                clipboardManager.setText(androidx.compose.ui.text.AnnotatedString(fullLog))
+                                Toast.makeText(context, if (isEnglish) "Logs copied!" else "¡Logs copiados!", Toast.LENGTH_SHORT).show()
+                            }
+                        )
                     }
                 }
             }
@@ -412,6 +494,123 @@ fun DemonicWifiApp(wifiHelper: WifiHelper, networksState: MutableState<List<Wifi
 }
 
 @Composable
+fun AttackLogsScreen(
+    logs: List<String>,
+    isDarkTheme: Boolean,
+    isEnglish: Boolean,
+    onClearLogs: () -> Unit,
+    onCopyLogs: () -> Unit
+) {
+    val listState = rememberLazyListState()
+
+    LaunchedEffect(logs.size) {
+        if (logs.isNotEmpty()) {
+            listState.animateScrollToItem(logs.size - 1)
+        }
+    }
+
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(horizontal = 10.dp, vertical = 6.dp)
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            DemoniText(
+                text = if (isEnglish) "📜 LIVE ATTACK LOGS" else "📜 BITÁCORA DE ATAQUE",
+                color = PentagramGold,
+                fontSize = 15.sp,
+                fontWeight = FontWeight.Bold,
+                hasShadow = true
+            )
+
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                val circleShape = CircleShape
+                Surface(
+                    onClick = onCopyLogs,
+                    modifier = Modifier.size(36.dp),
+                    shape = circleShape,
+                    color = if (isDarkTheme) Color(0xFF16161A) else Color.White,
+                    border = BorderStroke(1.dp, DemonicRed)
+                ) {
+                    Box(contentAlignment = Alignment.Center) {
+                        Icon(Icons.Default.Share, contentDescription = "Copy Logs", tint = DemonicRed, modifier = Modifier.size(18.dp))
+                    }
+                }
+
+                Surface(
+                    onClick = onClearLogs,
+                    modifier = Modifier.size(36.dp),
+                    shape = circleShape,
+                    color = if (isDarkTheme) Color(0xFF16161A) else Color.White,
+                    border = BorderStroke(1.dp, DemonicRed)
+                ) {
+                    Box(contentAlignment = Alignment.Center) {
+                        Icon(Icons.Default.Delete, contentDescription = "Clear Logs", tint = DemonicRed, modifier = Modifier.size(18.dp))
+                    }
+                }
+            }
+        }
+
+        Spacer(modifier = Modifier.height(6.dp))
+
+        val logShape = RoundedCornerShape(14.dp)
+        val consoleBg = if (isDarkTheme) Color(0xFF09090C) else Color(0xFF1E1E24)
+
+        Surface(
+            modifier = Modifier
+                .fillMaxSize()
+                .shadow(elevation = 8.dp, shape = logShape)
+                .clip(logShape)
+                .border(1.2.dp, DemonicRed, shape = logShape),
+            color = consoleBg
+        ) {
+            if (logs.isEmpty()) {
+                Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                    Text(
+                        text = if (isEnglish) 
+                            "Waiting for attack sequence...\nSelect target networks and press INVOKE SEQUENTIAL ATTACK." 
+                        else 
+                            "Esperando secuencia de ataque...\nSelecciona redes objetivo y presiona ATAQUE SECUENCIAL.",
+                        color = Color.Gray,
+                        fontSize = 13.sp,
+                        textAlign = TextAlign.Center,
+                        modifier = Modifier.padding(16.dp)
+                    )
+                }
+            } else {
+                LazyColumn(
+                    state = listState,
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(12.dp)
+                ) {
+                    items(logs) { logEntry ->
+                        val logColor = when {
+                            logEntry.contains("✅") || logEntry.contains("🔑") -> Color.Green
+                            logEntry.contains("❌") || logEntry.contains("🔥") -> HellRed
+                            logEntry.contains("⚠️") -> PentagramGold
+                            else -> Color(0xFFD1D5D8)
+                        }
+
+                        Text(
+                            text = logEntry,
+                            color = logColor,
+                            fontSize = 12.sp,
+                            fontFamily = FontFamily.Monospace,
+                            modifier = Modifier.padding(vertical = 3.dp)
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
 fun DemoniText(
     text: String,
     modifier: Modifier = Modifier,
@@ -423,7 +622,7 @@ fun DemoniText(
     isLightMode: Boolean = false
 ) {
     val effectiveColor = if (isLightMode && (color == PentagramGold || color == BrimstoneYellow)) {
-        Color(0xFF996500) // Dorado oscuro de alto contraste sobre fondo claro
+        Color(0xFF996500)
     } else {
         color
     }
@@ -501,7 +700,7 @@ fun NetworkDetailDialog(network: WifiNetwork, isEnglish: Boolean, wifiHelper: Wi
                             text = pingOutput!!,
                             color = Color.Green,
                             fontSize = 12.sp,
-                            fontFamily = androidx.compose.ui.text.font.FontFamily.Monospace
+                            fontFamily = FontFamily.Monospace
                         )
                     }
                 }
@@ -670,7 +869,7 @@ fun HelpDialog(isEnglish: Boolean, onDismiss: () -> Unit) {
 
 @Composable
 fun StyledTitle(
-    showDevil: Boolean = true,
+    showDevil: Boolean = false,
     showAntenna: Boolean = true,
     fontSize: Int = 28, 
     isCentered: Boolean = false,

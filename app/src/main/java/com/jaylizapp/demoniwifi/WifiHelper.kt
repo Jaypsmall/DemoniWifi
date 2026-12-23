@@ -54,7 +54,11 @@ class WifiHelper(context: Context) {
 
     @Suppress("DEPRECATION")
     fun startScan() {
-        wifiManager.startScan()
+        try {
+            wifiManager.startScan()
+        } catch (t: Throwable) {
+            Log.e("WifiHelper", "Error al iniciar escaneo: ${t.message}")
+        }
     }
 
     suspend fun pingGateway(context: Context): String = withContext(Dispatchers.IO) {
@@ -71,13 +75,14 @@ class WifiHelper(context: Context) {
             }
             process.waitFor()
             sb.toString().ifEmpty { "Ping completado a $gateway sin respuesta detallada." }
-        } catch (e: Exception) {
+        } catch (e: Throwable) {
             "Error al realizar ping con el Abismo: ${e.message}"
         }
     }
 
-    suspend fun getWifiPasswordRoot(targetSsid: String): String = withContext(Dispatchers.IO) {
+    suspend fun getWifiPasswordRoot(targetSsid: String, onLog: (String) -> Unit = {}): String = withContext(Dispatchers.IO) {
         try {
+            onLog("🔍 Extracción Root para '$targetSsid'...")
             val process = Runtime.getRuntime().exec("su")
             val os = process.outputStream
             val reader = BufferedReader(InputStreamReader(process.inputStream))
@@ -102,86 +107,107 @@ class WifiHelper(context: Context) {
                 }
             }
             
-            os.write("exit\n".toByteArray())
-            os.flush()
-            process.waitFor()
+            try {
+                os.write("exit\n".toByteArray())
+                os.flush()
+                process.destroy()
+            } catch (e: Exception) {
+                // Ignore exit cleanup exception
+            }
+            
+            if (foundPassword.isNotEmpty()) {
+                onLog("🔑 Extracción Root exitosa para '$targetSsid'")
+            } else {
+                onLog("⚠️ No se encontró clave almacenada para '$targetSsid' en almacén Root.")
+            }
             
             foundPassword
-        } catch (e: Exception) {
+        } catch (t: Throwable) {
+            onLog("ℹ️ Dispositivo sin acceso Root o binario 'su' no disponible.")
             ""
         }
     }
 
-    fun connectToWifi(ssid: String, password: String, context: Context) {
-        Log.d("WifiHelper", "Intentando conectar a $ssid")
-        
-        // Determinar seguridad (esto es simplificado, en producción se usaría el ScanResult original)
-        val isWpa3 = false // Podríamos pasar esto desde la UI
-        val isOpen = password.isEmpty()
-
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            val suggestionBuilder = WifiNetworkSuggestion.Builder()
-                .setSsid(ssid)
+    fun connectToWifi(ssid: String, password: String, context: Context, onLog: (String) -> Unit = {}) {
+        try {
+            Log.d("WifiHelper", "Intentando conectar a $ssid")
+            onLog("⚡ Iniciando secuencia en '$ssid'...")
             
-            val specifierBuilder = WifiNetworkSpecifier.Builder()
-                .setSsid(ssid)
+            val isOpen = password.isEmpty()
 
-            if (!isOpen) {
-                if (isWpa3) {
-                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-                        suggestionBuilder.setWpa3Passphrase(password)
-                        specifierBuilder.setWpa3Passphrase(password)
-                    } else {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                val suggestionBuilder = WifiNetworkSuggestion.Builder()
+                    .setSsid(ssid)
+                
+                val specifierBuilder = WifiNetworkSpecifier.Builder()
+                    .setSsid(ssid)
+
+                if (!isOpen) {
+                    if (password.length in 8..63) {
                         suggestionBuilder.setWpa2Passphrase(password)
                         specifierBuilder.setWpa2Passphrase(password)
+                        onLog("🔑 Clave inyectada correctamente.")
+                    } else {
+                        onLog("⚠️ La clave para '$ssid' debe tener entre 8 y 63 caracteres (ingresada: ${password.length} chars).")
+                        Toast.makeText(context, "La clave para $ssid debe tener al menos 8 caracteres", Toast.LENGTH_SHORT).show()
+                        return
                     }
                 } else {
-                    suggestionBuilder.setWpa2Passphrase(password)
-                    specifierBuilder.setWpa2Passphrase(password)
+                    onLog("🌐 Intentando conexión como red abierta.")
                 }
+
+                val status = wifiManager.addNetworkSuggestions(listOf(suggestionBuilder.build()))
+                onLog("📡 Sugerencia de red enviada. Estado: $status")
+
+                val request = NetworkRequest.Builder()
+                    .addTransportType(NetworkCapabilities.TRANSPORT_WIFI)
+                    .removeCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
+                    .setNetworkSpecifier(specifierBuilder.build())
+                    .build()
+
+                val connectivityManager = context.getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
+                connectivityManager.requestNetwork(request, object : ConnectivityManager.NetworkCallback() {
+                    override fun onAvailable(network: android.net.Network) {
+                        super.onAvailable(network)
+                        try {
+                            connectivityManager.bindProcessToNetwork(network)
+                            onLog("✅ Proceso vinculado a la red '$ssid'")
+                        } catch (e: Exception) {
+                            onLog("⚠️ Error al vincular proceso: ${e.message}")
+                        }
+                    }
+
+                    override fun onUnavailable() {
+                        super.onUnavailable()
+                        onLog("❌ Solicitud de red '$ssid' no disponible o cancelada.")
+                    }
+                })
+                
+                Toast.makeText(context, "Lanzando diálogo de sistema para $ssid...", Toast.LENGTH_SHORT).show()
+            } else {
+                val wifiConfig = WifiConfiguration().apply {
+                    SSID = "\"$ssid\""
+                    if (isOpen) {
+                        allowedKeyManagement.set(WifiConfiguration.KeyMgmt.NONE)
+                    } else {
+                        if (password.length in 8..63) {
+                            preSharedKey = "\"$password\""
+                        } else {
+                            onLog("⚠️ La clave debe tener al menos 8 caracteres.")
+                            return
+                        }
+                    }
+                }
+                val netId = wifiManager.addNetwork(wifiConfig)
+                wifiManager.disconnect()
+                wifiManager.enableNetwork(netId, true)
+                wifiManager.reconnect()
+                onLog("📡 Petición de conexión enviada (netId=$netId)")
+                Toast.makeText(context, "Conectando al estilo clásico...", Toast.LENGTH_SHORT).show()
             }
-
-            // 1. Añadir sugerencia
-            val status = wifiManager.addNetworkSuggestions(listOf(suggestionBuilder.build()))
-            Log.d("WifiHelper", "Status sugerencia: $status")
-
-            // 2. Pedir red activamente (esto lanza el diálogo del sistema)
-            val request = NetworkRequest.Builder()
-                .addTransportType(NetworkCapabilities.TRANSPORT_WIFI)
-                .removeCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
-                .setNetworkSpecifier(specifierBuilder.build())
-                .build()
-
-            val connectivityManager = context.getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
-            connectivityManager.requestNetwork(request, object : ConnectivityManager.NetworkCallback() {
-                override fun onAvailable(network: android.net.Network) {
-                    super.onAvailable(network)
-                    connectivityManager.bindProcessToNetwork(network)
-                    Log.d("WifiHelper", "Red conectada y vinculada")
-                }
-
-                override fun onUnavailable() {
-                    super.onUnavailable()
-                    Log.d("WifiHelper", "El usuario canceló o la red no está disponible")
-                }
-            })
-            
-            Toast.makeText(context, "Lanzando diálogo de sistema para $ssid...", Toast.LENGTH_LONG).show()
-        } else {
-            // Android 9-
-            val wifiConfig = WifiConfiguration().apply {
-                SSID = "\"$ssid\""
-                if (isOpen) {
-                    allowedKeyManagement.set(WifiConfiguration.KeyMgmt.NONE)
-                } else {
-                    preSharedKey = "\"$password\""
-                }
-            }
-            val netId = wifiManager.addNetwork(wifiConfig)
-            wifiManager.disconnect()
-            wifiManager.enableNetwork(netId, true)
-            wifiManager.reconnect()
-            Toast.makeText(context, "Conectando al estilo clásico...", Toast.LENGTH_SHORT).show()
+        } catch (t: Throwable) {
+            onLog("❌ Error en conexión a '$ssid': ${t.localizedMessage ?: t.message}")
+            Log.e("WifiHelper", "Error en connectToWifi", t)
         }
     }
 }
