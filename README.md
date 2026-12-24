@@ -31,13 +31,19 @@
 ### Modo oscuro
 
 <p align="center">
-<img src="assets/01_menu_oscuro.png" alt="Menú modo oscuro" width="20%" />  <img src="assets/02_interfaz_ocuro.png" alt="Interfaz modo oscuro" width="20%" />  <img src="assets/03_detalles_oscuro.png" alt="Detalles modo oscuro" width="20%" />  <img src="assets/07_log_oscuro.png" width="20%" /> 
+<img src="assets/01_menu_oscuro.png" alt="Menú modo oscuro" width="40%" />  <img src="assets/02_interfaz_ocuro.png" alt="Interfaz modo oscuro" width="40%" />
+
+<p align="center">  
+<img src="assets/03_detalles_oscuro.png" alt="Detalles modo oscuro" width="40%" />  <img src="assets/07_log_oscuro.png" width="40%" /> 
 
 ### Modo claro
 
 <p align="center">
-<img src="assets/04_menu_claro.png" alt="Menú modo claro" width="20%" /> 
-<img src="assets/05_interfaz_claro.png" alt="Interfaz modo claro" width="20%" /> <img src="assets/06_detalles_claro.png" alt="Detalles modo claro" width="20%" />  <img src="assets/08_log_claro.png" width="20%" /> 
+<img src="assets/04_menu_claro.png" alt="Menú modo claro" width="40%" /> 
+<img src="assets/05_interfaz_claro.png" alt="Interfaz modo claro" width="40%" />
+
+<p align="center">
+ <img src="assets/06_detalles_claro.png" alt="Detalles modo claro" width="40%" />  <img src="assets/08_log_claro.png" width="40%" /> 
 
 ---
 
