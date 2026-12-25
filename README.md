@@ -9,16 +9,16 @@
 
 <p>
   <a href="https://github.com/Jaypsmall/DemoniWifi/releases/download/android/DemoniWifi_v1.0.666.apk">
-    <img src="https://img.shields.io/badge/📥_Descargar_APK_v1.0.666-181717?style=for-the-badge&logo=android&logoColor=00FF66" alt="Descargar APK">
+    <img src="https://img.shields.io/badge/📥_Descargar_APK_v1.0.666-181717?style=flat&logo=android&logoColor=00FF66" alt="Descargar APK">
   </a>
 </p>
 
 <p>
   <a href="https://github.com/Jaypsmall/DemoniWifi/issues/new">
-    <img src="https://img.shields.io/badge/🐛_Reportar_fallo_/_Sugerir-1F2937?style=for-the-badge&logo=github&logoColor=yellow" alt="Reportar fallo o sugerir">
+    <img src="https://img.shields.io/badge/🐛_Reportar_fallo_/_Sugerir-1F2937?style=flat&logo=github&logoColor=yellow" alt="Reportar fallo o sugerir">
   </a>
   <a href="https://github.com/Jaypsmall/DemoniWifi/discussions">
-    <img src="https://img.shields.io/badge/💬_Discussions-Feedback_y_PRs-111827?style=for-the-badge&logo=githubdiscussions&logoColor=FFFFFF" alt="Discussions">
+    <img src="https://img.shields.io/badge/💬_Discussions-Feedback_y_PRs-111827?style=for-the-badge&logo=githubdiscussions&logoColor=FFD000" alt="Discussions">
   </a>
 </p>
 
