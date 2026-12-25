@@ -1,4 +1,4 @@
-# 😈 DemoniWifi 📡
+# DemoniWifi 📡
 
 [![Android](https://img.shields.io/badge/Android-Kotlin-181717?style=flat&logo=android&logoColor=00FF66)](https://developer.android.com/)
 [![Kotlin](https://img.shields.io/badge/Language-Kotlin-181717?style=flat&logo=kotlin&logoColor=C81AEE)](https://kotlinlang.org/)
